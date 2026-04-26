@@ -1,0 +1,10 @@
+# Tell Docker what NOT to copy into the build context.
+# Keeping the context small = faster builds.
+
+node_modules
+dist
+.git
+.gitignore
+.vscode
+coverage
+*.log

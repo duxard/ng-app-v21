@@ -1,0 +1,43 @@
+<div class="demo">
+  <h2>linkedSignal</h2>
+
+  <section class="section">
+    <h3>linkedSignal(() => source()[0])</h3>
+    <p class="hint">
+      <code>selected</code> is linked to <code>filteredColors</code>. When you filter the list,
+      <code>selected</code> automatically resets to the first visible color. You can also
+      manually click a color to override it.
+    </p>
+
+    <input
+      type="text"
+      placeholder="Filter colors…"
+      [value]="filter()"
+      (input)="applyFilter($any($event.target).value)"
+      class="filter-input"
+    />
+
+    <div class="color-grid">
+      @for (color of filteredColors(); track color.name) {
+        <button
+          class="color-chip"
+          [class.active]="selected()?.name === color.name"
+          [style.background]="color.hex"
+          (click)="selectColor(color)"
+          [title]="color.name"
+        ></button>
+      } @empty {
+        <p class="empty">No colors match "{{ filter() }}"</p>
+      }
+    </div>
+
+    <div class="selected-display" [style.border-color]="selected()?.hex ?? '#e2e8f0'">
+      @if (selected()) {
+        <span class="swatch" [style.background]="selected()!.hex"></span>
+        <span>{{ selected()!.name }} — {{ selected()!.hex }}</span>
+      } @else {
+        <span class="none">No color selected</span>
+      }
+    </div>
+  </section>
+</div>

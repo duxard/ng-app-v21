@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git:*)",
+      "Bash(python3 -c \"import json,sys; cfg=json.load\\(sys.stdin\\); print\\(cfg.get\\('version','?'\\)\\)\")",
+      "Bash(grep:*)",
+      "Bash(npx vitest:*)",
+      "Bash(python3 -c \"import json,sys; cfg=json.load\\(sys.stdin\\); t=cfg['projects']['ng-app-v21']['architect'].get\\('test',{}\\); print\\(json.dumps\\(t,indent=2\\)\\)\")",
+      "Bash(python3 -c ':*)",
+      "Bash(node:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

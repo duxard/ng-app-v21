@@ -1,0 +1,40 @@
+<div class="demo">
+  <h2>{{ '@defer' }}</h2>
+
+  <!-- Trigger: on interaction -->
+  <section class="section">
+    <h3>on interaction(trigger)</h3>
+    <p class="hint">Click the button below — the heavy component loads on first interaction.</p>
+
+    <button #loadBtn>Click to load component</button>
+
+    @defer (on interaction(loadBtn)) {
+      <app-defer-heavy />
+    } @loading (minimum 400ms) {
+      <div class="state loading">⏳ Loading chunk…</div>
+    } @placeholder {
+      <div class="state placeholder">Component not loaded yet</div>
+    } @error {
+      <div class="state error">❌ Failed to load</div>
+    }
+  </section>
+
+  <!-- Trigger: on timer -->
+  <section class="section">
+    <h3>on timer(3s)</h3>
+    <p class="hint">
+      This block defers for 3 seconds after the page renders.
+      @if (!timerStarted()) {
+        <strong>Waiting…</strong>
+      }
+    </p>
+
+    @defer (on timer(3s)) {
+      <div class="state success">⏱️ Loaded after 3s timer</div>
+    } @loading (minimum 300ms) {
+      <div class="state loading">⏳ Loading…</div>
+    } @placeholder (minimum 100ms) {
+      <div class="state placeholder" (click)="startTimer()">Deferred — waiting 3s</div>
+    }
+  </section>
+</div>

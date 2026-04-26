@@ -1,0 +1,43 @@
+<div class="demo">
+  <h2>resource() + httpResource()</h2>
+
+  <div class="nav-controls">
+    <button (click)="prevPost()" [disabled]="postId() <= 1">← Prev</button>
+    <span class="post-id">Post #{{ postId() }}</span>
+    <button (click)="nextPost()" [disabled]="postId() >= 100">Next →</button>
+  </div>
+
+  <!-- resource() -->
+  <section class="section">
+    <h3>resource()</h3>
+    <p class="hint">Manual fetch with an async loader function. Re-fetches when <code>postId</code> changes.</p>
+
+    @if (postResource.isLoading()) {
+      <div class="state loading">⏳ Loading…</div>
+    } @else if (postResource.error()) {
+      <div class="state error">❌ Error: {{ postResource.error() }}</div>
+    } @else if (postResource.value()) {
+      <div class="post-card">
+        <p class="post-title">{{ postResource.value()!.title }}</p>
+        <p class="post-body">{{ postResource.value()!.body }}</p>
+      </div>
+    }
+  </section>
+
+  <!-- httpResource() -->
+  <section class="section">
+    <h3>httpResource()</h3>
+    <p class="hint">Uses Angular's <code>HttpClient</code> under the hood. Same post, same ID.</p>
+
+    @if (postHttp.isLoading()) {
+      <div class="state loading">⏳ Loading…</div>
+    } @else if (postHttp.error()) {
+      <div class="state error">❌ Error: {{ postHttp.error() }}</div>
+    } @else if (postHttp.value()) {
+      <div class="post-card">
+        <p class="post-title">{{ postHttp.value()!.title }}</p>
+        <p class="post-body">{{ postHttp.value()!.body }}</p>
+      </div>
+    }
+  </section>
+</div>

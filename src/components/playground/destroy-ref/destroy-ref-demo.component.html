@@ -1,0 +1,24 @@
+<div class="demo">
+  <h2>DestroyRef</h2>
+
+  <section class="section">
+    <h3>takeUntilDestroyed(destroyRef)</h3>
+    <p class="hint">
+      An <code>interval(1000)</code> observable is active. It automatically unsubscribes when
+      you navigate away from this page — no <code>ngOnDestroy</code> needed.
+    </p>
+    <div class="tick-display">
+      <span class="tick-value">{{ ticks() }}</span>
+      <span class="tick-label">ticks since mount</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>DestroyRef.onDestroy()</h3>
+    <p class="hint">
+      A callback registered via <code>inject(DestroyRef).onDestroy(fn)</code> fires when this
+      component is destroyed. Navigate away and check the browser console to see it fire.
+    </p>
+    <code class="code-block">inject(DestroyRef).onDestroy(() =&gt; console.log('destroyed'))</code>
+  </section>
+</div>

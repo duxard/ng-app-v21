@@ -1,0 +1,54 @@
+<div class="demo">
+  <h2>Built-in Control Flow</h2>
+
+  <!-- @if / @else -->
+  <section class="section">
+    <h3>{{ '@if / @else' }}</h3>
+    <button (click)="toggleDetails()">
+      {{ showDetails() ? 'Hide' : 'Show' }} details
+    </button>
+    @if (showDetails()) {
+      <div class="info-box">
+        <strong>Details are visible.</strong>
+        <p>{{ "@if replaces ngIf. No directive import needed." }}</p>
+      </div>
+    } @else {
+      <p class="hint">Details are hidden.</p>
+    }
+  </section>
+
+  <!-- @for / @empty -->
+  <section class="section">
+    <h3>{{ '@for / @empty' }}</h3>
+    <div class="row">
+      <button (click)="addItem()">Add item</button>
+      <button (click)="clearItems()" class="secondary">Clear</button>
+    </div>
+    <ul class="item-list">
+      @for (item of items(); track item; let i = $index) {
+        <li><span class="index">{{ i + 1 }}</span> {{ item }}</li>
+      } @empty {
+        <li class="empty-state">{{ 'No items — @empty renders when the list is empty.' }}</li>
+      }
+    </ul>
+  </section>
+
+  <!-- @switch -->
+  <section class="section">
+    <h3>{{ '@switch' }}</h3>
+    <div class="row">
+      @for (s of seasons; track s) {
+        <button
+          (click)="season.set(s)"
+          [class.active]="season() === s"
+        >{{ s }}</button>
+      }
+    </div>
+    @switch (season()) {
+      @case ('spring') { <p class="season">🌸 Spring — flowers bloom</p> }
+      @case ('summer') { <p class="season">☀️ Summer — beach time</p> }
+      @case ('autumn') { <p class="season">🍂 Autumn — leaves fall</p> }
+      @default { <p class="season">❄️ Winter — stay warm</p> }
+    }
+  </section>
+</div>

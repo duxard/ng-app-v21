@@ -1,0 +1,19 @@
+<div class="demo">
+  <h2>Signal Outputs</h2>
+
+  <section class="section">
+    <h3>output()</h3>
+    <p class="hint">The child emits events; the parent listens via <code>(greet)="onGreet($event)"</code>.</p>
+
+    <app-signal-output-child (greet)="onGreet($event)" />
+
+    <div class="log-area">
+      <p class="log-title">Parent received:</p>
+      @for (entry of receivedEvents(); track entry) {
+        <p class="log-entry">{{ entry }}</p>
+      } @empty {
+        <p class="empty">No events yet</p>
+      }
+    </div>
+  </section>
+</div>

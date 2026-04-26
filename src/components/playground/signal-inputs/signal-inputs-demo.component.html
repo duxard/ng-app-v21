@@ -1,0 +1,23 @@
+<div class="demo">
+  <h2>Signal Inputs</h2>
+
+  <section class="section">
+    <h3>input() and input.required()</h3>
+    <p class="hint">Change the values below — the child component updates instantly via signals.</p>
+
+    <div class="controls">
+      <label>
+        name (optional):
+        <input type="text" [value]="parentName()" (input)="parentName.set($any($event.target).value)" />
+      </label>
+
+      <label>
+        count (required):
+        <span class="count-display">{{ parentCount() }}</span>
+        <button (click)="incrementCount()">+1</button>
+      </label>
+    </div>
+
+    <app-signal-input-child [name]="parentName()" [count]="parentCount()" />
+  </section>
+</div>

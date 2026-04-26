@@ -1,0 +1,30 @@
+<div class="demo">
+  <h2>Signals</h2>
+
+  <section class="section">
+    <h3>signal() — writable reactive value</h3>
+    <div class="controls">
+      <button (click)="decrement()">−</button>
+      <span class="value">{{ count() }}</span>
+      <button (click)="increment()">+</button>
+      <button (click)="reset()" class="secondary">Reset</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>computed() — derived value</h3>
+    <p>count × 2 = <strong>{{ doubled() }}</strong></p>
+  </section>
+
+  <section class="section">
+    <h3>effect() — side-effect log</h3>
+    <p class="hint">Runs whenever <code>count</code> changes.</p>
+    <ul class="log">
+      @for (entry of effectLog(); track entry) {
+        <li>{{ entry }}</li>
+      } @empty {
+        <li class="empty">No changes yet</li>
+      }
+    </ul>
+  </section>
+</div>

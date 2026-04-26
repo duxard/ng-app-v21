@@ -1,0 +1,31 @@
+<div class="demo">
+  <h2>model()</h2>
+
+  <section class="section">
+    <h3>Two-way signal binding with [(value)]</h3>
+    <p class="hint">
+      The parent owns <code>parentValue</code>. The child's <code>+/−</code> buttons update it via
+      <code>model()</code> — no <code>&#64;Output</code> needed.
+    </p>
+
+    <div class="binding-display">
+      <div class="parent-box">
+        <span class="label">Parent</span>
+        <span class="big-value">{{ parentValue() }}</span>
+        <button (click)="resetToTen()">Set to 10</button>
+      </div>
+
+      <span class="arrow">⟷</span>
+
+      <div class="child-box">
+        <span class="label">Child (CounterInputComponent)</span>
+        <app-counter-input [(value)]="parentValue" />
+      </div>
+    </div>
+
+    <p class="note">
+      Both sides stay in sync: changing the counter in the child updates <code>parentValue</code>,
+      and clicking "Set to 10" in the parent updates the child's display.
+    </p>
+  </section>
+</div>

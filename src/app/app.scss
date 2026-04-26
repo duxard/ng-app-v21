@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #1a1a2e;
+  color: #fff;
+
+  a {
+    color: #a0aec0;
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:first-child {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    &.active,
+    &:hover {
+      color: #63b3ed;
+    }
+  }
+}
+
+main {
+  min-height: calc(100vh - 48px);
+}

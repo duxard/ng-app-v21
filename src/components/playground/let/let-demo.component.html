@@ -1,0 +1,48 @@
+<div class="demo">
+  <h2>{{ '@let' }}</h2>
+
+  <section class="section">
+    <h3>Basic: storing a computed string</h3>
+    @let fullName = firstName() + ' ' + lastName();
+    @let greeting = 'Hello, ' + fullName + '!';
+
+    <p class="result">{{ greeting }}</p>
+    <p class="hint">
+      <code>fullName</code> and <code>greeting</code> are template-local variables —
+      they only exist within this template scope.
+    </p>
+  </section>
+
+  <section class="section">
+    <h3>Reusing a complex expression</h3>
+
+    @let tax = subtotal() * taxRate();
+    @let total = subtotal() + tax;
+    @let formattedTotal = '$' + total.toFixed(2);
+
+    <table class="price-table">
+      <tbody>
+        @for (p of products(); track p.name) {
+          @let lineTotal = p.price * p.qty;
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>${{ p.price.toFixed(2) }} × {{ p.qty }}</td>
+            <td>${{ lineTotal.toFixed(2) }}</td>
+          </tr>
+        }
+        <tr class="subtotal-row">
+          <td colspan="2">Subtotal</td>
+          <td>${{ subtotal().toFixed(2) }}</td>
+        </tr>
+        <tr>
+          <td colspan="2">Tax ({{ taxRate() * 100 }}%)</td>
+          <td>${{ tax.toFixed(2) }}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2"><strong>Total</strong></td>
+          <td><strong>{{ formattedTotal }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

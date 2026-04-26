@@ -1,0 +1,71 @@
+.home {
+  max-width: 900px;
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 0.5rem;
+  }
+
+  .subtitle {
+    color: #718096;
+    margin: 0 0 2rem;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  transition: box-shadow 0.15s, border-color 0.15s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #90cdf4;
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0;
+    flex: 1;
+  }
+
+  .cta {
+    font-size: 0.8rem;
+    color: #3182ce;
+    font-weight: 500;
+    margin-top: 0.25rem;
+  }
+}
+
+.version-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  width: fit-content;
+}

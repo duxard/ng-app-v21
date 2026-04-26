@@ -1,0 +1,30 @@
+<div class="demo">
+  <h2>ng-content fallback</h2>
+
+  <section class="section">
+    <h3>With content projected</h3>
+    <p class="hint">Both the <code>[title]</code> slot and the default slot receive content.</p>
+
+    <app-info-card>
+      <span title>Angular is awesome</span>
+      Angular v18 introduced fallback content for <code>ng-content</code> slots.
+      This text is projected into the default slot.
+    </app-info-card>
+  </section>
+
+  <section class="section">
+    <h3>With title only (body uses fallback)</h3>
+    <p class="hint">The <code>[title]</code> slot receives content, the default slot falls back.</p>
+
+    <app-info-card>
+      <span title>Just a title</span>
+    </app-info-card>
+  </section>
+
+  <section class="section">
+    <h3>No content at all (both slots use fallback)</h3>
+    <p class="hint">Nothing is projected — both slots render their fallback content.</p>
+
+    <app-info-card />
+  </section>
+</div>

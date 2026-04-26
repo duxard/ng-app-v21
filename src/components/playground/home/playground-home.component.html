@@ -1,0 +1,15 @@
+<div class="home">
+  <h1>Angular v16–v21 Feature Playground</h1>
+  <p class="subtitle">Select a feature to see a minimal working demo.</p>
+
+  <div class="cards">
+    @for (feature of features; track feature.path) {
+      <a [routerLink]="feature.path" class="card">
+        <span class="version-badge">{{ feature.version }}</span>
+        <h2>{{ feature.label }}</h2>
+        <p>{{ feature.description }}</p>
+        <span class="cta">View demo →</span>
+      </a>
+    }
+  </div>
+</div>

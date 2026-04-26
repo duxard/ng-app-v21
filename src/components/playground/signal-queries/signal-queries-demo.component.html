@@ -1,0 +1,25 @@
+<div class="demo">
+  <h2>Signal Queries</h2>
+
+  <section class="section">
+    <h3>viewChild&lt;ElementRef&gt;('titleRef')</h3>
+    <h4 #titleRef>Hello from the DOM</h4>
+    <div class="info-box">
+      <code>{{ viewChildInfo() }}</code>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>viewChildren(QueryItemComponent)</h3>
+    <p class="hint">Add items to see the count update.</p>
+    <div class="items-row">
+      @for (item of items(); track item) {
+        <app-query-item [label]="item" />
+      }
+    </div>
+    <button (click)="addItem()">Add item</button>
+    <div class="info-box" style="margin-top: 0.75rem">
+      <code>{{ viewChildrenInfo() }}</code>
+    </div>
+  </section>
+</div>

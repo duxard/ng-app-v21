@@ -1,0 +1,96 @@
+.demo {
+  max-width: 600px;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 1.25rem;
+  }
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.post-id {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #2d3748;
+  min-width: 6rem;
+  text-align: center;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #2d3748;
+
+  &:hover:not(:disabled) { background: #edf2f7; }
+  &:disabled { opacity: 0.4; cursor: default; }
+}
+
+.section {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin: 0 0 0.5rem;
+    font-family: monospace;
+  }
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: #718096;
+  margin: 0 0 0.75rem;
+}
+
+.state {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+
+  &.loading { background: #fffbeb; color: #b7791f; border: 1px solid #fbd38d; }
+  &.error { background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; }
+}
+
+.post-card {
+  padding: 0.75rem 1rem;
+  background: #f7fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.post-title {
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 0.4rem;
+  text-transform: capitalize;
+}
+
+.post-body {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+  line-height: 1.5;
+}
+
+code {
+  background: #edf2f7;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.85em;
+}

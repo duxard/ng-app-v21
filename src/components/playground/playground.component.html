@@ -1,0 +1,24 @@
+<div class="playground-layout">
+  <aside class="sidebar">
+    <a routerLink="/playground" class="sidebar-home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      ← Overview
+    </a>
+
+    @for (group of navGroups; track group.version) {
+      <div class="nav-group">
+        <span class="version-label">{{ group.version }}</span>
+        @for (item of group.items; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            class="nav-link"
+          >{{ item.label }}</a>
+        }
+      </div>
+    }
+  </aside>
+
+  <section class="content">
+    <router-outlet />
+  </section>
+</div>
